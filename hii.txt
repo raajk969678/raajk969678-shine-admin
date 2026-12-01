@@ -1,0 +1,41 @@
+# 1. Project folder me jao
+cd "C:/Users/thecy/Desktop/React Shine"
+
+# 2. Purana git remove
+rm -rf .git
+
+# 3. Fresh init
+git init
+
+# 4. README
+echo "# shineadminop" >> README.md
+
+# 5. .gitignore
+echo "node_modules/" > .gitignore
+echo "build/" >> .gitignore
+echo "dist/" >> .gitignore
+echo ".env" >> .gitignore
+echo "package-lock.json" >> .gitignore
+echo ".vscode/" >> .gitignore
+echo ".vercel/" >> .gitignore
+echo "*.log" >> .gitignore
+
+# 6. Add
+git add .
+
+# 7. Commit
+git commit -m "first commit"
+
+# 8. Branch
+git branch -M main
+
+# 9. Remote
+git remote add origin https://github.com/uvgrowcom-eng/shineadminop.git
+
+# 10. Push
+git push -u origin main
+
+
+git remote remove origin
+git remote add origin https://github.com/uvgrowcom-eng/shineadminop.git
+git push -u origin main
