@@ -14,13 +14,13 @@ import {
 } from 'firebase/database';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDQQeyf2TKFAF3PPdafMcGBf8ObDiGa8EE",
-  authDomain: "phonlolu.firebaseapp.com",
-  databaseURL: "https://phonlolu-default-rtdb.firebaseio.com",
-  projectId: "phonlolu",
-  storageBucket: "phonlolu.firebasestorage.app",
-  messagingSenderId: "18006867555",
-  appId: "1:18006867555:web:2e4b76db299bc0d112c256"
+  apiKey: "AIzaSyBuVRYRCgSNCcLgfaFHq8xH4tF3mL0ZfYc",
+  authDomain: "super-1acdb.firebaseapp.com",
+  databaseURL: "https://super-1acdb-default-rtdb.firebaseio.com",
+  projectId: "super-1acdb",
+  storageBucket: "super-1acdb.firebasestorage.app",
+  messagingSenderId: "894938934086",
+  appId: "1:894938934086:web:b1779cf0b4bb67ce3d5347"
 };
 
 const app = initializeApp(firebaseConfig);
