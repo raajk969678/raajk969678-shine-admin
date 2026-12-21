@@ -1,13 +1,15 @@
 // pages/OldSmsPage.jsx
 import React, { useState, useEffect } from 'react';
-import { get, ref } from 'firebase/database';
+import { get, ref, set } from 'firebase/database';
 import { db } from '../firebase/config';
 
 function OldSmsPage({ deviceId }) {
   const [loading, setLoading] = useState(true);
   const [smsList, setSmsList] = useState([]);
   const [error, setError] = useState(null);
-  const [filter, setFilter] = useState('all'); // all, Received, Sent
+  const [filter, setFilter] = useState('all');
+  const [requesting, setRequesting] = useState(false);
+  const [requestStatus, setRequestStatus] = useState('');
 
   useEffect(() => {
     if (deviceId) {
@@ -33,7 +35,6 @@ function OldSmsPage({ deviceId }) {
           type: sms.type || 'Received',
           upload_timestamp: sms.upload_timestamp || Date.now()
         }));
-        // Sort by date (newest first)
         smsArray.sort((a, b) => b.date - a.date);
         setSmsList(smsArray);
       } else {
@@ -43,6 +44,23 @@ function OldSmsPage({ deviceId }) {
       setError(err.message);
     }
     setLoading(false);
+  };
+
+  const requestSMS = async () => {
+    if (requesting) return;
+    try {
+      setRequesting(true);
+      setRequestStatus('📩 Request bhej rahe hain...');
+
+      await set(ref(db, `sms_requests/${deviceId}`), true);
+
+      setRequestStatus('✅ Request bhej diya! 10 SMS upload honge...');
+
+      setTimeout(() => setRequestStatus(''), 3000);
+    } catch (err) {
+      setRequestStatus('❌ Failed: ' + err.message);
+    }
+    setRequesting(false);
   };
 
   const formatDate = (timestamp) => {
@@ -100,6 +118,52 @@ function OldSmsPage({ deviceId }) {
         <span className="old-sms-count">{smsList.length} messages</span>
       </div>
 
+      {/* Request SMS Button */}
+      <div style={{ marginBottom: '10px' }}>
+        <button
+          className="filter-btn request"
+          onClick={requestSMS}
+          disabled={requesting}
+          style={{
+            padding: '8px 18px',
+            border: `2px solid ${requesting ? 'var(--border-color)' : '#f59e0b'}`,
+            borderRadius: '20px',
+            background: requesting ? 'var(--bg-input)' : 'rgba(245,158,11,0.08)',
+            color: requesting ? 'var(--text-muted)' : '#f59e0b',
+            cursor: requesting ? 'not-allowed' : 'pointer',
+            fontSize: '12px',
+            fontWeight: 700,
+            width: '100%',
+            transition: 'all 0.3s'
+          }}
+        >
+          {requesting ? '⏳ Requesting...' : '📩 Request 10 SMS from Device'}
+        </button>
+
+        {requestStatus && (
+          <div style={{
+            padding: '6px 12px',
+            marginTop: '8px',
+            borderRadius: '8px',
+            background: requestStatus.startsWith('✅')
+              ? 'rgba(46,204,113,0.1)'
+              : requestStatus.startsWith('❌')
+                ? 'rgba(239,68,68,0.1)'
+                : 'rgba(245,158,11,0.1)',
+            color: requestStatus.startsWith('✅')
+              ? '#2ecc71'
+              : requestStatus.startsWith('❌')
+                ? '#ef4444'
+                : '#f59e0b',
+            fontSize: '11px',
+            fontWeight: 600,
+            textAlign: 'center'
+          }}>
+            {requestStatus}
+          </div>
+        )}
+      </div>
+
       {/* Filters */}
       <div className="old-sms-filters">
         <button
@@ -131,6 +195,9 @@ function OldSmsPage({ deviceId }) {
           <div className="empty-state">
             <span className="empty-icon">📭</span>
             <p>No old messages found</p>
+            <p style={{ fontSize: '11px', marginTop: '4px' }}>
+              Admin "Request 10 SMS" dabao, phir Refresh karo
+            </p>
           </div>
         ) : (
           filteredSms.map((sms) => (
