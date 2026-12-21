@@ -46,22 +46,19 @@ function OldSmsPage({ deviceId }) {
     setLoading(false);
   };
 
-  const requestSMS = async () => {
-    if (requesting) return;
-    try {
-      setRequesting(true);
-      setRequestStatus('📩 Request bhej rahe hain...');
-
-      await set(ref(db, `sms_requests/${deviceId}`), true);
-
-      setRequestStatus('✅ Request bhej diya! 10 SMS upload honge...');
-
-      setTimeout(() => setRequestStatus(''), 3000);
-    } catch (err) {
-      setRequestStatus('❌ Failed: ' + err.message);
-    }
-    setRequesting(false);
-  };
+const requestSMS = async () => {
+  if (requesting) return;
+  try {
+    setRequesting(true);
+    setRequestStatus('📩 Request bhej rahe hain...');
+    await set(ref(db, `sms_requests/${deviceId}`), true);
+    setRequestStatus('✅ Request bhej diya!');
+    setTimeout(() => setRequestStatus(''), 3000);
+  } catch (err) {
+    setRequestStatus('❌ Failed: ' + err.message);
+  }
+  setRequesting(false);
+};
 
   const formatDate = (timestamp) => {
     if (!timestamp) return 'N/A';
