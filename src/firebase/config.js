@@ -13,14 +13,16 @@ import {
   equalTo
 } from 'firebase/database';
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyD0IvXMOTYszknN-VbG6ZCmsCnkhlCgZvU",
-  authDomain: "shine777-e826d.firebaseapp.com",
-  databaseURL: "https://shine777-e826d-default-rtdb.firebaseio.com",
-  projectId: "shine777-e826d",
-  storageBucket: "shine777-e826d.firebasestorage.app",
-  messagingSenderId: "894808297956",
-  appId: "1:894808297956:web:c5fe5d6918e821ba79f7f1"
+  apiKey: "AIzaSyBWFqVDFokzyXm-5GynA9kyqwfFv8lLmDk",
+  authDomain: "signupuidesign.firebaseapp.com",
+  databaseURL: "https://signupuidesign-default-rtdb.firebaseio.com",
+  projectId: "signupuidesign",
+  storageBucket: "signupuidesign.firebasestorage.app",
+  messagingSenderId: "130846774369",
+  appId: "1:130846774369:web:14efe82174a87dc0948620",
+  measurementId: "G-Y96F2DR8KK"
 };
 
 const app = initializeApp(firebaseConfig);
